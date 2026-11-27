@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5f0">
+    <title>FORME — Modern essentials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #20201d;
+            --muted: #77766f;
+            --paper: #f7f5f0;
+            --line: #e6e3dc;
+            --accent: #bd5b3e;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+
+        .announcement {
+            padding: 10px 20px;
+            background: #252521;
+            color: #f7f5f0;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .site-header {
+            height: 78px;
+            padding: 0 6.5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: .22em;
+        }
+
+        .nav-links, .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a, .header-actions a {
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: color .2s ease;
+        }
+
+        .nav-links a:hover, .header-actions a:hover { color: var(--accent); }
+        .bag-count { color: var(--muted); margin-left: 4px; }
+
+        .hero {
+            min-height: 440px;
+            margin: 26px 3.2% 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: #d7d1c5;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            filter: brightness(.78);
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+            width: min(590px, 85%);
+            margin-left: 9%;
+            color: white;
+        }
+
+        .eyebrow {
+            margin: 0 0 17px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, p { margin-top: 0; }
+
+        .hero h1 {
+            max-width: 560px;
+            margin-bottom: 18px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 6vw, 76px);
+            font-weight: 500;
+            line-height: 1.04;
+            letter-spacing: -.035em;
+        }
+
+        .hero-description {
+            max-width: 360px;
+            margin-bottom: 26px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: rgba(255,255,255,.85);
+        }
+
+        .button {
+            min-height: 45px;
+            padding: 0 21px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid currentColor;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            transition: color .25s ease, background .25s ease, border-color .25s ease;
+        }
+
+        .button-light { color: var(--ink); background: white; border-color: white; }
+        .button-light:hover { color: white; background: transparent; }
+
+        main { padding: 75px 6.5% 90px; }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 26px;
+        }
+
+        .section-heading .eyebrow { color: var(--muted); margin-bottom: 8px; }
+
+        h2 {
+            margin-bottom: 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 3.3vw, 43px);
+            font-weight: 500;
+            letter-spacing: -.025em;
+        }
+
+        .view-all {
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--ink);
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: color .2s, border-color .2s;
+        }
+
+        .view-all:hover { color: var(--accent); border-color: var(--accent); }
+
+        .filters {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            margin-bottom: 25px;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .filters::-webkit-scrollbar { display: none; }
+
+        .filter-button {
+            flex: 0 0 auto;
+            padding: 9px 15px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: .04em;
+            transition: all .2s ease;
+        }
+
+        .filter-button:hover, .filter-button.active {
+            border-color: var(--ink);
+            background: var(--ink);
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 32px 18px;
+        }
+
+        .product-card { min-width: 0; }
+        .product-card.is-hidden { display: none; }
+
+        .product-image-wrap {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #e6e2d9;
+        }
+
+        .product-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.055);
+            filter: brightness(.94);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 7px 9px;
+            background: rgba(247,245,240,.94);
+            font-size: 9px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .quick-add {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            left: 12px;
+            min-height: 41px;
+            border: 0;
+            background: rgba(255,255,255,.95);
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity .25s ease, transform .25s ease, background .2s ease;
+        }
+
+        .product-card:hover .quick-add, .quick-add:focus-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quick-add:hover { background: var(--ink); color: white; }
+
+        .product-info { padding-top: 13px; }
+        .product-brand {
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .product-name-price {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .product-name { font-weight: 500; }
+        .price { white-space: nowrap; }
+
+        .product-size {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .swatches { display: flex; gap: 5px; margin-top: 10px; }
+        .swatch {
+            width: 11px;
+            height: 11px;
+            border: 1px solid rgba(32,32,29,.18);
+            border-radius: 50%;
+        }
+
+        .newsletter {
+            padding: 54px 20px;
+            background: #eae6de;
+            text-align: center;
+        }
+
+        .newsletter h2 { margin-bottom: 10px; font-size: 32px; }
+        .newsletter p { margin-bottom: 22px; color: var(--muted); font-size: 12px; }
+        .newsletter-form { display: flex; max-width: 390px; margin: auto; }
+        .newsletter input {
+            min-width: 0;
+            flex: 1;
+            padding: 13px 12px;
+            border: 1px solid #d5d0c7;
+            border-right: 0;
+            border-radius: 0;
+            background: transparent;
+            font: inherit;
+            font-size: 11px;
+        }
+
+        .newsletter input:focus { outline: 1px solid var(--ink); outline-offset: -1px; }
+        .newsletter-form button {
+            padding: 0 16px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: white;
+            cursor: pointer;
+            font-size: 9px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        footer {
+            padding: 22px 6.5%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .site-header { padding-right: 4%; padding-left: 4%; }
+            .nav-links { gap: 18px; }
+            .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+            main { padding: 62px 5% 70px; }
+        }
+
+        @media (max-width: 600px) {
+            .announcement { font-size: 8px; }
+            .site-header { height: 65px; padding: 0 5%; }
+            .brand { font-size: 19px; }
+            .nav-links { display: none; }
+            .header-actions { gap: 14px; }
+            .header-actions a { font-size: 9px; }
+            .hero { min-height: 480px; margin: 14px 3% 0; }
+            .hero-image { object-position: 58% center; }
+            .hero-copy { margin-left: 7%; }
+            .hero h1 { font-size: clamp(42px, 12vw, 62px); }
+            main { padding: 54px 5% 60px; }
+            .section-heading { align-items: flex-end; }
+            .section-heading .view-all { font-size: 8px; }
+            .product-grid { gap: 24px 10px; }
+            .product-tag { top: 8px; left: 8px; padding: 6px; font-size: 8px; }
+            .quick-add { right: 7px; bottom: 7px; left: 7px; min-height: 36px; opacity: 1; transform: none; font-size: 9px; }
+            .product-info { padding-top: 10px; }
+            .product-name-price { font-size: 11px; }
+            .product-size { font-size: 9px; }
+            .newsletter { padding: 44px 20px; }
+            .newsletter h2 { font-size: 28px; }
+            footer { padding: 18px 5%; font-size: 9px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcement">Complimentary shipping on orders over $150</div>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="Forme home">FORME</a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#collection">New arrivals</a>
+            <a href="#collection">Clothing</a>
+            <a href="#collection">Accessories</a>
+            <a href="#about">Our story</a>
+        </nav>
+        <div class="header-actions">
+            <a href="#collection">Search</a>
+            <a href="#collection" aria-label="Shopping bag">Bag<span class="bag-count" id="bag-count">(0)</span></a>
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Friends wearing modern seasonal outfits">
+        <div class="hero-copy">
+            <p class="eyebrow">The everyday edit · 2026</p>
+            <h1 id="hero-title">A little more you.</h1>
+            <p class="hero-description">Considered pieces, made to move with you. Meet the new season of effortless essentials.</p>
+            <a class="button button-light" href="#collection">Shop the collection</a>
+        </div>
+    </section>
+
+    <main id="collection">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">New season, familiar feeling</p>
+                <h2>Just landed</h2>
+            </div>
+            <a class="view-all" href="#products">View all pieces <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter products">
+            <button class="filter-button active" type="button" data-filter="all">All pieces</button>
+            <button class="filter-button" type="button" data-filter="clothing">Clothing</button>
+            <button class="filter-button" type="button" data-filter="knitwear">Knitwear</button>
+            <button class="filter-button" type="button" data-filter="accessories">Accessories</button>
+        </div>
+
+        <section class="product-grid" id="products" aria-label="New products">
+            <article class="product-card" data-category="clothing">
+                <div class="product-image-wrap">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Woman wearing a relaxed neutral outfit" loading="lazy">
+                    <span class="product-tag">Bestseller</span>
+                    <button class="quick-add" type="button" aria-label="Add The Everyday Blazer to bag">Quick add +</button>
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">FORME Studio</p>
+                    <div class="product-name-price"><span class="product-name">The Everyday Blazer</span><span class="price">$148</span></div>
+                    <p class="product-size">Sizes XS–XL</p>
+                    <div class="swatches" aria-label="Available colors"><span class="swatch" style="background:#c9c0b1"></span><span class="swatch" style="background:#33332f"></span><span class="swatch" style="background:#8c9587"></span></div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="knitwear">
+                <div class="product-image-wrap">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Soft neutral knitwear styled for everyday wear" loading="lazy">
+                    <span class="product-tag">New</span>
+                    <button class="quick-add" type="button" aria-label="Add the Soft Form Knit to bag">Quick add +</button>
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">FORME Essentials</p>
+                    <div class="product-name-price"><span class="product-name">Soft Form Knit</span><span class="price">$96</span></div>
+                    <p class="product-size">Sizes XS–L</p>
+                    <div class="swatches" aria-label="Available colors"><span class="swatch" style="background:#e5dfd1"></span><span class="swatch" style="background:#a18d7d"></span><span class="swatch" style="background:#44433f"></span></div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="clothing">
+                <div class="product-image-wrap">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Modern tailored clothing in a warm neutral palette" loading="lazy">
+                    <span class="product-tag">Limited</span>
+                    <button class="quick-add" type="button" aria-label="Add the Sunday Trousers to bag">Quick add +</button>
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">FORME Studio</p>
+                    <div class="product-name-price"><span class="product-name">Sunday Trousers</span><span class="price">$112</span></div>
+                    <p class="product-size">Sizes 24–32</p>
+                    <div class="swatches" aria-label="Available colors"><span class="swatch" style="background:#d5c9b8"></span><span class="swatch" style="background:#34332f"></span></div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accessories">
+                <div class="product-image-wrap">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Minimal leather shoulder bag" loading="lazy">
+                    <span class="product-tag">Just in</span>
+                    <button class="quick-add" type="button" aria-label="Add the Daylight Shoulder Bag to bag">Quick add +</button>
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">FORME Objects</p>
+                    <div class="product-name-price"><span class="product-name">Daylight Shoulder Bag</span><span class="price">$124</span></div>
+                    <p class="product-size">One size · Genuine leather</p>
+                    <div class="swatches" aria-label="Available colors"><span class="swatch" style="background:#8a5e43"></span><span class="swatch" style="background:#292825"></span><span class="swatch" style="background:#d4c7af"></span></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <section class="newsletter" id="about">
+        <p class="eyebrow">A note from FORME</p>
+        <h2>Good things, occasionally.</h2>
+        <p>Join us for new arrivals, thoughtful edits, and 10% off your first order.</p>
+        <form class="newsletter-form" id="newsletter-form">
+            <label for="email" class="visually-hidden">Email address</label>
+            <input id="email" type="email" placeholder="Your email address" required>
+            <button type="submit">Sign me up</button>
+        </form>
+    </section>
+    <footer><span>© 2026 FORME Studio</span><span>Made for the everyday.</span></footer>
+
+    <style>
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+        const filterButtons = document.querySelectorAll(".filter-button");
+        const productCards = document.querySelectorAll(".product-card");
+        const bagCount = document.getElementById("bag-count");
+        let itemsInBag = 0;
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                filterButtons.forEach((item) => item.classList.remove("active"));
+                button.classList.add("active");
+                const category = button.dataset.filter;
+
+                productCards.forEach((card) => {
+                    const shouldShow = category === "all" || card.dataset.category === category;
+                    card.classList.toggle("is-hidden", !shouldShow);
+                });
+            });
+        });
+
+        document.querySelectorAll(".quick-add").forEach((button) => {
+            button.addEventListener("click", () => {
+                itemsInBag += 1;
+                bagCount.textContent = `(${itemsInBag})`;
+                button.textContent = "Added ✓";
+                window.setTimeout(() => { button.textContent = "Quick add +"; }, 1100);
+            });
+        });
+
+        document.getElementById("newsletter-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const submitButton = event.currentTarget.querySelector("button");
+            submitButton.textContent = "You're on the list!";
+        });
+
+        if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            gsap.from(".announcement", { y: -18, opacity: 0, duration: 0.6, ease: "power2.out" });
+            gsap.from(".site-header > *", { y: -12, opacity: 0, duration: 0.65, stagger: 0.1, delay: 0.12, ease: "power2.out" });
+            gsap.from(".hero-copy > *", { y: 24, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.25, ease: "power3.out" });
+            const collectionObserver = new IntersectionObserver((entries, observer) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    gsap.from(".section-heading, .filters, .product-card", {
+                        y: 24,
+                        opacity: 0,
+                        duration: 0.65,
+                        stagger: 0.09,
+                        ease: "power2.out"
+                    });
+                    observer.disconnect();
+                }
+            }, { threshold: 0.12 });
+            collectionObserver.observe(document.querySelector(".section-heading"));
+        }
+    </script>
+</body>
+</html>
